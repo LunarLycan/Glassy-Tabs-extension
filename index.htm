@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glassy Tabs</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">G</span>
+        <div class="brand-text">
+          <h1>Glassy Tabs</h1>
+          <span id="siteName" class="site-name">Loading site…</span>
+        </div>
+      </div>
+    </div>
+    <button id="reload" class="wide-btn" type="button">Reload the page</button>
+  </header>
+
+  <main>
+    <section class="site-panel">
+      <div class="setting-row skip-row">
+        <label class="grow" for="skip">Skip forcing for this Site</label>
+        <label class="switch">
+          <input type="checkbox" id="skip">
+          <span class="track"></span>
+        </label>
+      </div>
+
+      <div class="site-card" id="siteOptionsCard">
+        <details open>
+          <summary>Options <span class="chevron"></span></summary>
+          <div class="feature-list">
+            <div class="feature">
+              <label for="transparency">Transparency</label>
+              <label class="switch">
+                <input type="checkbox" id="transparency" checked>
+                <span class="track"></span>
+              </label>
+            </div>
+
+            <div class="feature">
+              <label for="darkreader">Dark glass</label>
+              <label class="switch">
+                <input type="checkbox" id="darkreader" checked>
+                <span class="track"></span>
+              </label>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="wallpaper-panel">
+      <details >
+        <summary>Wallpaper <span class="chevron"></span></summary>
+
+        <div class="wallpaper-content" id="wallpaperControls">
+          <div class="setting-row">
+            <label class="grow" for="wallpaper">Enable Wallpaper</label>
+            <span class="help" title="Enable a background wallpaper behind glassy surfaces">?</span>
+            <label class="switch">
+              <input type="checkbox" id="wallpaper" checked>
+              <span class="track"></span>
+            </label>
+          </div>
+
+          <div class="url-row">
+            <button id="toggleUrlBtn" class="link-btn" type="button">Use custom image URL</button>
+            <button id="resetUrlBtn" class="link-btn" type="button" hidden>Reset default</button>
+          </div>
+
+          <input id="customUrl" type="url" hidden placeholder="https://example.com/image.jpg" autocomplete="off">
+
+          <div class="preview-wrap" title="Click to toggle custom wallpaper URL">
+            <img id="preview" class="preview" src="wallpaper.jpg" alt="Wallpaper preview">
+            <span class="preview-hint">Click to change URL</span>
+          </div>
+
+          <div class="range-row">
+            <label for="blur">Blur</label>
+            <input type="range" id="blur" min="0" max="30" value="8">
+            <output id="blurValue" for="blur">8px</output>
+          </div>
+
+          <div class="range-row">
+            <label for="tint">Tint</label>
+            <input type="range" id="tint" min="0" max="100" value="35">
+            <output id="tintValue" for="tint">35%</output>
+          </div>
+
+          <button class="wide-btn" id="check" type="button">Check Now</button>
+        </div>
+      </details>
+    </section>
+
+    <section class="faq">
+      <details>
+        <summary>Frequently Asked Questions <span class="chevron"></span></summary>
+        <div class="faq-body">
+          <div class="faq-item">
+            <strong>Does it style Chrome's own address bar and tabs?</strong>
+            <p>No. Chrome restricts extensions to web page content (such as Google Search's search bar, dropdowns, headers, and cards). Native browser chrome cannot be restyled by an extension.</p>
+          </div>
+          <div class="faq-item">
+            <strong>Why isn't the effect showing on a tab?</strong>
+            <p>Restricted pages like <code>chrome://</code> and the Chrome Web Store block extensions. On regular sites, click <em>Check Now</em> or <em>Reload the page</em>.</p>
+          </div>
+          <div class="faq-item">
+            <strong>A website looks broken with Glassy Tabs.</strong>
+            <p>Turn on <em>Skip forcing for this Site</em> at the top to exclude just the current domain without turning off Glassy Tabs elsewhere.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+</body>
+
+</html>

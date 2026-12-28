@@ -1,0 +1,318 @@
+/* Glassy Tabs — Page & Search Bar Glassmorphism Stylesheet */
+/* Active only when html[data-gt-enabled="true"] is set by content.js */
+
+:root {
+  --gt-blur: 8px;
+  --gt-tint: 0.35;
+  --gt-wallpaper: none;
+  --gt-glass-bg: rgba(20, 40, 50, 0.56);
+  --gt-glass-strong: rgba(16, 28, 36, 0.72);
+  --gt-glass-border: rgba(226, 241, 242, 0.16);
+  --gt-glass-border-focus: rgba(83, 216, 181, 0.72);
+  --gt-glass-highlight: rgba(255, 255, 255, 0.08);
+  --gt-accent: #53d8b5;
+  --gt-text: #e2f1f2;
+  --gt-muted: #a6bec7;
+  --gt-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+}
+
+/* Light glass palette when Dark glass is OFF */
+html[data-gt-enabled="true"][data-gt-dark="false"] {
+  --gt-glass-bg: rgba(255, 255, 255, 0.48);
+  --gt-glass-strong: rgba(255, 255, 255, 0.7);
+  --gt-glass-border: rgba(16, 28, 36, 0.14);
+  --gt-glass-border-focus: rgba(27, 158, 128, 0.75);
+  --gt-glass-highlight: rgba(255, 255, 255, 0.45);
+  --gt-accent: #149678;
+  --gt-text: #102028;
+  --gt-muted: #3c5460;
+  --gt-shadow: 0 8px 28px rgba(16, 28, 36, 0.14);
+}
+
+/* Solid surfaces when Transparency is OFF */
+html[data-gt-enabled="true"][data-gt-transparency="false"] {
+  --gt-glass-bg: #142832;
+  --gt-glass-strong: #101c24;
+}
+
+html[data-gt-enabled="true"][data-gt-dark="false"][data-gt-transparency="false"] {
+  --gt-glass-bg: #eef5f7;
+  --gt-glass-strong: #ffffff;
+}
+
+/* Wallpaper & Tint fixed backdrop layers (injected by content.js) */
+#glassy-tabs-wallpaper-layer,
+#glassy-tabs-tint-layer {
+  display: none;
+  position: fixed;
+  pointer-events: none;
+}
+
+html[data-gt-enabled="true"] #glassy-tabs-wallpaper-layer {
+  display: block;
+  inset: -48px;
+  z-index: -2147483647;
+  background-color: #101c24;
+  background-image: var(--gt-wallpaper);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(var(--gt-blur));
+  transform: translateZ(0);
+}
+
+html[data-gt-enabled="true"][data-gt-wallpaper="false"] #glassy-tabs-wallpaper-layer {
+  display: none;
+}
+
+html[data-gt-enabled="true"] #glassy-tabs-tint-layer {
+  display: block;
+  inset: 0;
+  z-index: -2147483646;
+  background: rgba(16, 28, 36, var(--gt-tint));
+}
+
+html[data-gt-enabled="true"][data-gt-dark="false"] #glassy-tabs-tint-layer {
+  background: rgba(235, 245, 248, var(--gt-tint));
+}
+
+/* Keep page root transparent so the wallpaper & tint show through */
+html[data-gt-enabled="true"][data-gt-wallpaper="true"],
+html[data-gt-enabled="true"][data-gt-wallpaper="true"] body {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html[data-gt-enabled="true"][data-gt-wallpaper="false"][data-gt-dark="true"],
+html[data-gt-enabled="true"][data-gt-wallpaper="false"][data-gt-dark="true"] body {
+  background: #101c24 !important;
+  background-color: #101c24 !important;
+}
+
+/* Readable base text in Dark glass mode */
+html[data-gt-enabled="true"][data-gt-dark="true"] body {
+  color: var(--gt-text);
+}
+
+html[data-gt-enabled="true"][data-gt-dark="true"] a {
+  color: #7ee8cb;
+}
+
+html[data-gt-enabled="true"][data-gt-dark="true"] a:visited {
+  color: #b7c8ff;
+}
+
+/* Clear opaque Google chrome backgrounds so the glass layer shines */
+html[data-gt-enabled="true"][data-gt-wallpaper="true"] #rcnt,
+html[data-gt-enabled="true"][data-gt-wallpaper="true"] #center_col,
+html[data-gt-enabled="true"][data-gt-wallpaper="true"] #rhs,
+html[data-gt-enabled="true"][data-gt-wallpaper="true"] #cnt,
+html[data-gt-enabled="true"][data-gt-wallpaper="true"] #main,
+html[data-gt-enabled="true"][data-gt-wallpaper="true"] .sfbg,
+html[data-gt-enabled="true"][data-gt-wallpaper="true"] .sfbgg,
+html[data-gt-enabled="true"][data-gt-wallpaper="true"] .appbar,
+html[data-gt-enabled="true"][data-gt-wallpaper="true"] .yg51vc,
+html[data-gt-enabled="true"][data-gt-wallpaper="true"] .LHJvCe,
+html[data-gt-enabled="true"][data-gt-wallpaper="true"] .T1diZc,
+html[data-gt-enabled="true"][data-gt-wallpaper="true"] .o3j99,
+html[data-gt-enabled="true"][data-gt-wallpaper="true"] .L3eUgb,
+html[data-gt-enabled="true"][data-gt-wallpaper="true"] .c93Gbe {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Glassy Search Bars (Google Search + universal search inputs) */
+html[data-gt-enabled="true"] .RNNXgb,
+html[data-gt-enabled="true"] form[role="search"]:not(.no-glass) > div:first-child:has(input[type="search"], input[name="q"], textarea[name="q"]),
+html[data-gt-enabled="true"] input[type="search"],
+html[data-gt-enabled="true"] input[role="searchbox"],
+html[data-gt-enabled="true"] textarea[role="searchbox"],
+html[data-gt-enabled="true"] input[name="q"]:not(.gLFyf),
+html[data-gt-enabled="true"] textarea[name="q"]:not(.gLFyf) {
+  background: var(--gt-glass-bg) !important;
+  border: 1px solid var(--gt-glass-border) !important;
+  box-shadow: var(--gt-shadow), inset 0 1px 0 var(--gt-glass-highlight) !important;
+  color: var(--gt-text) !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+html[data-gt-enabled="true"][data-gt-transparency="true"] .RNNXgb,
+html[data-gt-enabled="true"][data-gt-transparency="true"] input[type="search"],
+html[data-gt-enabled="true"][data-gt-transparency="true"] input[role="searchbox"],
+html[data-gt-enabled="true"][data-gt-transparency="true"] textarea[role="searchbox"],
+html[data-gt-enabled="true"][data-gt-transparency="true"] input[name="q"]:not(.gLFyf),
+html[data-gt-enabled="true"][data-gt-transparency="true"] textarea[name="q"]:not(.gLFyf) {
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+}
+
+html[data-gt-enabled="true"] .RNNXgb {
+  border-radius: 26px !important;
+}
+
+/* Keep Google's inner textarea transparent inside the glassy .RNNXgb pill */
+html[data-gt-enabled="true"] .RNNXgb textarea.gLFyf,
+html[data-gt-enabled="true"] .RNNXgb input.gLFyf {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--gt-text) !important;
+  caret-color: var(--gt-accent) !important;
+}
+
+html[data-gt-enabled="true"] .RNNXgb:focus-within,
+html[data-gt-enabled="true"] input[type="search"]:focus,
+html[data-gt-enabled="true"] input[role="searchbox"]:focus,
+html[data-gt-enabled="true"] textarea[role="searchbox"]:focus {
+  border-color: var(--gt-glass-border-focus) !important;
+  box-shadow: 0 0 0 2px rgba(83, 216, 181, 0.18), var(--gt-shadow) !important;
+}
+
+html[data-gt-enabled="true"] input::placeholder,
+html[data-gt-enabled="true"] textarea::placeholder {
+  color: var(--gt-muted) !important;
+}
+
+/* Google autocomplete dropdown & menus */
+html[data-gt-enabled="true"] .aajZCb,
+html[data-gt-enabled="true"] .UUbT9 .aajZCb,
+html[data-gt-enabled="true"] [role="listbox"],
+html[data-gt-enabled="true"] [role="menu"],
+html[data-gt-enabled="true"] [role="dialog"],
+html[data-gt-enabled="true"] dialog {
+  background: var(--gt-glass-strong) !important;
+  border: 1px solid var(--gt-glass-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--gt-shadow), inset 0 1px 0 var(--gt-glass-highlight) !important;
+  color: var(--gt-text) !important;
+}
+
+html[data-gt-enabled="true"][data-gt-transparency="true"] .aajZCb,
+html[data-gt-enabled="true"][data-gt-transparency="true"] [role="listbox"],
+html[data-gt-enabled="true"][data-gt-transparency="true"] [role="menu"],
+html[data-gt-enabled="true"][data-gt-transparency="true"] [role="dialog"],
+html[data-gt-enabled="true"][data-gt-transparency="true"] dialog {
+  backdrop-filter: blur(22px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+}
+
+/* Headers, navbars, footers, Google sticky search bar header */
+html[data-gt-enabled="true"] #searchform.minidiv,
+html[data-gt-enabled="true"] #searchform.minidiv .sfbg,
+html[data-gt-enabled="true"] header,
+html[data-gt-enabled="true"] nav,
+html[data-gt-enabled="true"] footer,
+html[data-gt-enabled="true"] .fbar {
+  background: var(--gt-glass-bg) !important;
+  border-color: var(--gt-glass-border) !important;
+  color: var(--gt-text);
+}
+
+html[data-gt-enabled="true"][data-gt-transparency="true"] #searchform.minidiv,
+html[data-gt-enabled="true"][data-gt-transparency="true"] header,
+html[data-gt-enabled="true"][data-gt-transparency="true"] nav,
+html[data-gt-enabled="true"][data-gt-transparency="true"] footer,
+html[data-gt-enabled="true"][data-gt-transparency="true"] .fbar {
+  backdrop-filter: blur(14px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
+}
+
+/* Google Search result cards & Knowledge Panel */
+html[data-gt-enabled="true"] .MjjYud > div:not(:empty),
+html[data-gt-enabled="true"] .kp-wholepage,
+html[data-gt-enabled="true"] .osrp-blk,
+html[data-gt-enabled="true"] .V3FYCf,
+html[data-gt-enabled="true"] .xpdopen {
+  background: var(--gt-glass-bg) !important;
+  border: 1px solid var(--gt-glass-border) !important;
+  border-radius: 16px !important;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  box-shadow: var(--gt-shadow), inset 0 1px 0 var(--gt-glass-highlight) !important;
+}
+
+html[data-gt-enabled="true"][data-gt-transparency="true"] .MjjYud > div:not(:empty),
+html[data-gt-enabled="true"][data-gt-transparency="true"] .kp-wholepage,
+html[data-gt-enabled="true"][data-gt-transparency="true"] .osrp-blk {
+  backdrop-filter: blur(16px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(155%) !important;
+}
+
+/* Avoid nested double padding inside Google cards */
+html[data-gt-enabled="true"] .MjjYud .MjjYud > div,
+html[data-gt-enabled="true"] .MjjYud .g {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Google homepage buttons ("Google Search", "I'm Feeling Lucky") */
+html[data-gt-enabled="true"] .FPdoLc input[type="submit"],
+html[data-gt-enabled="true"] input.gNO89b,
+html[data-gt-enabled="true"] input.RNmpXc {
+  background: var(--gt-glass-bg) !important;
+  border: 1px solid var(--gt-glass-border) !important;
+  border-radius: 10px !important;
+  color: var(--gt-text) !important;
+  box-shadow: inset 0 1px 0 var(--gt-glass-highlight) !important;
+}
+
+html[data-gt-enabled="true"] .FPdoLc input[type="submit"]:hover,
+html[data-gt-enabled="true"] input.gNO89b:hover,
+html[data-gt-enabled="true"] input.RNmpXc:hover {
+  border-color: var(--gt-accent) !important;
+}
+
+/* Google text readability overrides in Dark glass mode */
+html[data-gt-enabled="true"][data-gt-dark="true"] .VuuXrf,
+html[data-gt-enabled="true"][data-gt-dark="true"] .VwiC3b,
+html[data-gt-enabled="true"][data-gt-dark="true"] .yXK7lf,
+html[data-gt-enabled="true"][data-gt-dark="true"] .tjvcx,
+html[data-gt-enabled="true"][data-gt-dark="true"] .qLRx3b,
+html[data-gt-enabled="true"][data-gt-dark="true"] .MUxGbd,
+html[data-gt-enabled="true"][data-gt-dark="true"] .sbct,
+html[data-gt-enabled="true"][data-gt-dark="true"] .wM6W7d {
+  color: var(--gt-text) !important;
+}
+
+html[data-gt-enabled="true"][data-gt-dark="true"] .ylgVCe,
+html[data-gt-enabled="true"][data-gt-dark="true"] .byrV5b,
+html[data-gt-enabled="true"][data-gt-dark="true"] cite {
+  color: var(--gt-muted) !important;
+}
+
+html[data-gt-enabled="true"][data-gt-dark="true"] .LC20lb,
+html[data-gt-enabled="true"][data-gt-dark="true"] h1,
+html[data-gt-enabled="true"][data-gt-dark="true"] h2,
+html[data-gt-enabled="true"][data-gt-dark="true"] h3 {
+  color: #a8f0da !important;
+}
+
+/* General cards & sidebars across other websites */
+html[data-gt-enabled="true"] aside,
+html[data-gt-enabled="true"] article.card,
+html[data-gt-enabled="true"] .card,
+html[data-gt-enabled="true"] .modal,
+html[data-gt-enabled="true"] .popover {
+  background: var(--gt-glass-bg) !important;
+  border-color: var(--gt-glass-border) !important;
+  color: var(--gt-text);
+}
+
+html[data-gt-enabled="true"][data-gt-transparency="true"] aside,
+html[data-gt-enabled="true"][data-gt-transparency="true"] .card,
+html[data-gt-enabled="true"][data-gt-transparency="true"] .modal,
+html[data-gt-enabled="true"][data-gt-transparency="true"] .popover {
+  backdrop-filter: blur(14px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
+}
+
+/* Respect media colors & avoid blurring icons/videos */
+html[data-gt-enabled="true"] img,
+html[data-gt-enabled="true"] video,
+html[data-gt-enabled="true"] canvas {
+  opacity: 1 !important;
+}
